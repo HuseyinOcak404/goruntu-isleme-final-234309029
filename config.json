@@ -1,0 +1,756 @@
+{
+  "student_name": "Hüseyin Ocak",
+  "student_id": "234309029",
+  "seed": 11055,
+  "dataset": "Fluo-N2DH-GOWT1 (training archive: sequences 01 and 02)",
+  "class_mapping": {
+    "01": 0,
+    "02": 1
+  },
+  "splits": {
+    "test": "000-016 (34)",
+    "val": "022-037 (32)",
+    "train": "043-091 (98)",
+    "buffer": "017-021 & 038-042 (20, excluded)"
+  },
+  "global_train_intensity_bounds": {
+    "I_min": 0.0,
+    "I_max": 255.0
+  },
+  "measurement_rules": {
+    "pixel_values": "raw float64 inside binary nucleus mask only",
+    "std_ddof_pixels_frame_zscore": 0,
+    "std_ddof_fisher_cohen_d": 1,
+    "skewness_bias": false,
+    "kurtosis_fisher": true,
+    "kurtosis_bias": false,
+    "entropy_bins": 256,
+    "entropy_unit": "bits (log2)",
+    "connectivity": 8,
+    "perimeter_method": "skimage.measure.regionprops.perimeter",
+    "glcm_L": 32,
+    "glcm_distance": 1,
+    "glcm_angles_deg": [
+      0,
+      45,
+      90,
+      135
+    ],
+    "glcm_masking": "strictly both endpoints inside nucleus mask, symmetric, sum-normalized",
+    "spearman_redundancy_threshold": 0.9,
+    "tie_break_rule": "class 0 on exact tie",
+    "d07_clahe": {
+      "clipLimit": 2.0,
+      "tileGridSize": [
+        8,
+        8
+      ]
+    }
+  },
+  "method_A_midterm_baseline": {
+    "id": "A0_Vize_E17",
+    "desc": "Vize E17 (CS 1-99.5 + Median 5 + Adaptive 81, C=-8)",
+    "intensity": "contrast_stretch",
+    "p_low": 1.0,
+    "p_high": 99.5,
+    "filter": "median",
+    "filter_ksize": 5,
+    "segmentation": "adaptive",
+    "adapt_block": 81,
+    "adapt_c": -8
+  },
+  "method_A_selected": {
+    "id": "A5_Global_Gauss_Li",
+    "desc": "Global Train MinMax + Gaussian 5 + Li Threshold",
+    "intensity": "global_train_minmax",
+    "filter": "gaussian",
+    "filter_ksize": 5,
+    "segmentation": "li"
+  },
+  "method_B_unet": {
+    "seed": 11055,
+    "pilot": false,
+    "train": [
+      [
+        "01",
+        43
+      ],
+      [
+        "01",
+        44
+      ],
+      [
+        "01",
+        45
+      ],
+      [
+        "01",
+        46
+      ],
+      [
+        "01",
+        47
+      ],
+      [
+        "01",
+        48
+      ],
+      [
+        "01",
+        49
+      ],
+      [
+        "01",
+        50
+      ],
+      [
+        "01",
+        51
+      ],
+      [
+        "01",
+        52
+      ],
+      [
+        "01",
+        53
+      ],
+      [
+        "01",
+        54
+      ],
+      [
+        "01",
+        55
+      ],
+      [
+        "01",
+        56
+      ],
+      [
+        "01",
+        57
+      ],
+      [
+        "01",
+        58
+      ],
+      [
+        "01",
+        59
+      ],
+      [
+        "01",
+        60
+      ],
+      [
+        "01",
+        61
+      ],
+      [
+        "01",
+        62
+      ],
+      [
+        "01",
+        63
+      ],
+      [
+        "01",
+        64
+      ],
+      [
+        "01",
+        65
+      ],
+      [
+        "01",
+        66
+      ],
+      [
+        "01",
+        67
+      ],
+      [
+        "01",
+        68
+      ],
+      [
+        "01",
+        69
+      ],
+      [
+        "01",
+        70
+      ],
+      [
+        "01",
+        71
+      ],
+      [
+        "01",
+        72
+      ],
+      [
+        "01",
+        73
+      ],
+      [
+        "01",
+        74
+      ],
+      [
+        "01",
+        75
+      ],
+      [
+        "01",
+        76
+      ],
+      [
+        "01",
+        77
+      ],
+      [
+        "01",
+        78
+      ],
+      [
+        "01",
+        79
+      ],
+      [
+        "01",
+        80
+      ],
+      [
+        "01",
+        81
+      ],
+      [
+        "01",
+        82
+      ],
+      [
+        "01",
+        83
+      ],
+      [
+        "01",
+        84
+      ],
+      [
+        "01",
+        85
+      ],
+      [
+        "01",
+        86
+      ],
+      [
+        "01",
+        87
+      ],
+      [
+        "01",
+        88
+      ],
+      [
+        "01",
+        89
+      ],
+      [
+        "01",
+        90
+      ],
+      [
+        "01",
+        91
+      ],
+      [
+        "02",
+        43
+      ],
+      [
+        "02",
+        44
+      ],
+      [
+        "02",
+        45
+      ],
+      [
+        "02",
+        46
+      ],
+      [
+        "02",
+        47
+      ],
+      [
+        "02",
+        48
+      ],
+      [
+        "02",
+        49
+      ],
+      [
+        "02",
+        50
+      ],
+      [
+        "02",
+        51
+      ],
+      [
+        "02",
+        52
+      ],
+      [
+        "02",
+        53
+      ],
+      [
+        "02",
+        54
+      ],
+      [
+        "02",
+        55
+      ],
+      [
+        "02",
+        56
+      ],
+      [
+        "02",
+        57
+      ],
+      [
+        "02",
+        58
+      ],
+      [
+        "02",
+        59
+      ],
+      [
+        "02",
+        60
+      ],
+      [
+        "02",
+        61
+      ],
+      [
+        "02",
+        62
+      ],
+      [
+        "02",
+        63
+      ],
+      [
+        "02",
+        64
+      ],
+      [
+        "02",
+        65
+      ],
+      [
+        "02",
+        66
+      ],
+      [
+        "02",
+        67
+      ],
+      [
+        "02",
+        68
+      ],
+      [
+        "02",
+        69
+      ],
+      [
+        "02",
+        70
+      ],
+      [
+        "02",
+        71
+      ],
+      [
+        "02",
+        72
+      ],
+      [
+        "02",
+        73
+      ],
+      [
+        "02",
+        74
+      ],
+      [
+        "02",
+        75
+      ],
+      [
+        "02",
+        76
+      ],
+      [
+        "02",
+        77
+      ],
+      [
+        "02",
+        78
+      ],
+      [
+        "02",
+        79
+      ],
+      [
+        "02",
+        80
+      ],
+      [
+        "02",
+        81
+      ],
+      [
+        "02",
+        82
+      ],
+      [
+        "02",
+        83
+      ],
+      [
+        "02",
+        84
+      ],
+      [
+        "02",
+        85
+      ],
+      [
+        "02",
+        86
+      ],
+      [
+        "02",
+        87
+      ],
+      [
+        "02",
+        88
+      ],
+      [
+        "02",
+        89
+      ],
+      [
+        "02",
+        90
+      ],
+      [
+        "02",
+        91
+      ]
+    ],
+    "val": [
+      [
+        "01",
+        22
+      ],
+      [
+        "01",
+        23
+      ],
+      [
+        "01",
+        24
+      ],
+      [
+        "01",
+        25
+      ],
+      [
+        "01",
+        26
+      ],
+      [
+        "01",
+        27
+      ],
+      [
+        "01",
+        28
+      ],
+      [
+        "01",
+        29
+      ],
+      [
+        "01",
+        30
+      ],
+      [
+        "01",
+        31
+      ],
+      [
+        "01",
+        32
+      ],
+      [
+        "01",
+        33
+      ],
+      [
+        "01",
+        34
+      ],
+      [
+        "01",
+        35
+      ],
+      [
+        "01",
+        36
+      ],
+      [
+        "01",
+        37
+      ],
+      [
+        "02",
+        22
+      ],
+      [
+        "02",
+        23
+      ],
+      [
+        "02",
+        24
+      ],
+      [
+        "02",
+        25
+      ],
+      [
+        "02",
+        26
+      ],
+      [
+        "02",
+        27
+      ],
+      [
+        "02",
+        28
+      ],
+      [
+        "02",
+        29
+      ],
+      [
+        "02",
+        30
+      ],
+      [
+        "02",
+        31
+      ],
+      [
+        "02",
+        32
+      ],
+      [
+        "02",
+        33
+      ],
+      [
+        "02",
+        34
+      ],
+      [
+        "02",
+        35
+      ],
+      [
+        "02",
+        36
+      ],
+      [
+        "02",
+        37
+      ]
+    ],
+    "patch": 256,
+    "batch": 8,
+    "max_epochs": 30,
+    "patience": 5,
+    "lr": 0.001,
+    "threshold": 0.5,
+    "lo": 0,
+    "hi": 255,
+    "torch": "2.14.1+cu130",
+    "device": "cuda",
+    "gpu_name": "Tesla T4",
+    "best_epoch": 15,
+    "val_dice": 0.9642691880720722,
+    "reference": "ST",
+    "seconds": 450.92
+  },
+  "shared_postprocessing": {
+    "morph_ksize": 5,
+    "morph_shape": "ellipse",
+    "fill_holes": true,
+    "min_area_pre": 300,
+    "ws_sigma": 2.0,
+    "ws_min_dist": 20,
+    "min_area_post": 150,
+    "connectivity": 8,
+    "border_policy": "keep_all_above_min_area"
+  },
+  "d12_selected_rule": {
+    "A": {
+      "source_exp": "D10",
+      "n_dim": 3,
+      "val_balanced_acc": 1.0
+    },
+    "B": {
+      "source_exp": "D10",
+      "n_dim": 3,
+      "val_balanced_acc": 1.0
+    }
+  },
+  "selected_features_cell": {
+    "A": {
+      "10": [
+        "tex_homogeneity",
+        "int_skewness",
+        "tex_correlation",
+        "int_kurtosis",
+        "shp_circularity",
+        "int_min",
+        "shp_axis_ratio",
+        "shp_minor_axis",
+        "shp_perimeter",
+        "shp_major_axis"
+      ],
+      "5": [
+        "tex_homogeneity",
+        "int_skewness",
+        "tex_correlation",
+        "int_kurtosis",
+        "shp_circularity"
+      ],
+      "3": [
+        "tex_homogeneity",
+        "int_skewness",
+        "tex_correlation"
+      ],
+      "1": [
+        "tex_homogeneity"
+      ]
+    },
+    "B": {
+      "10": [
+        "tex_dissimilarity",
+        "int_skewness",
+        "int_kurtosis",
+        "int_min",
+        "shp_axis_ratio",
+        "shp_circularity",
+        "shp_solidity",
+        "shp_minor_axis",
+        "shp_perimeter",
+        "shp_major_axis"
+      ],
+      "5": [
+        "tex_dissimilarity",
+        "int_skewness",
+        "int_kurtosis",
+        "int_min",
+        "shp_axis_ratio"
+      ],
+      "3": [
+        "tex_dissimilarity",
+        "int_skewness",
+        "int_kurtosis"
+      ],
+      "1": [
+        "tex_dissimilarity"
+      ]
+    }
+  },
+  "selected_features_frame_top10": {
+    "A": [
+      "tex_homogeneity_mean",
+      "int_std_mean",
+      "int_median_std",
+      "tex_max_prob_std",
+      "int_skewness_median",
+      "int_skewness_mean",
+      "int_max_std",
+      "int_kurtosis_median",
+      "shp_solidity_median",
+      "shp_perimeter_std"
+    ],
+    "B": [
+      "int_median_std",
+      "tex_energy_median",
+      "int_std_std",
+      "int_std_mean",
+      "int_max_median",
+      "int_skewness_mean",
+      "int_skewness_median",
+      "shp_area_std",
+      "int_entropy_std",
+      "tex_asm_std"
+    ]
+  },
+  "exp_dimensions": {
+    "A-D01": 8,
+    "A-D02": 8,
+    "A-D03": 8,
+    "A-D04": 16,
+    "A-D05": 16,
+    "A-D06": 16,
+    "A-D07": 24,
+    "A-D08": 10,
+    "A-D09": 5,
+    "A-D10": 3,
+    "A-D15": 16,
+    "A-D11": 1,
+    "A-D12": 3,
+    "A-D13": 71,
+    "A-D14": 10,
+    "A-D16": 16,
+    "B-D01": 8,
+    "B-D02": 8,
+    "B-D03": 8,
+    "B-D04": 16,
+    "B-D05": 16,
+    "B-D06": 16,
+    "B-D07": 24,
+    "B-D08": 10,
+    "B-D09": 5,
+    "B-D10": 3,
+    "B-D15": 16,
+    "B-D11": 1,
+    "B-D12": 3,
+    "B-D13": 71,
+    "B-D14": 10,
+    "B-D16": 16
+  }
+}
